@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b4bdb">
+<meta name="description" content="Học từ vựng bằng thẻ ghi nhớ, chế độ Học, Kiểm tra và Ghép thẻ.">
+<title>Thẻ Nhớ</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Thẻ Nhớ">
+<meta name="format-detection" content="telephone=no">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#/" class="brand"><img src="icon.svg" alt="" width="28" height="28"><span>Thẻ Nhớ</span></a>
+  <span class="row" style="gap:2px;flex-wrap:nowrap">
+    <span class="streak" id="streak" title="Chuỗi ngày học"></span>
+    <button type="button" class="btn btn-ghost btn-icon" id="settingsBtn" aria-label="Cài đặt" title="Cài đặt">⚙️</button>
+  </span>
+</header>
+<main id="app"></main>
+<nav class="tabbar">
+  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Trang chủ</span></a>
+  <a href="#/edit/new" data-tab="edit" class="tab-add"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Tạo</span></a>
+  <a href="#/library" data-tab="library"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span>Thư viện</span></a>
+</nav>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
