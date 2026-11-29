@@ -269,4 +269,31 @@ img.missing{display:none}
 .ios-share{display:inline-flex;width:22px;height:22px;align-items:center;justify-content:center;border:1.5px solid currentColor;border-radius:5px;font-size:12px;color:#0a7aff}
 .bk{padding:6px 0;border-bottom:1px solid var(--border)}
 .bk:last-child{border-bottom:0}
+.note{display:block;margin-top:8px;font-size:14px;font-weight:500;color:var(--muted);line-height:1.45}
+.feedback .note{color:var(--text)}
+.flash .face .guide{position:absolute;top:6px;right:50px}
+.pron-text{font-size:24px;font-weight:700;margin:10px 0 12px;word-break:break-word}
+.pron-btns .btn{flex:1}
+.pron-text{font-size:20px}
+.pron-chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--border);background:var(--surface);border-radius:99px;padding:8px 14px;font-weight:600;cursor:pointer;min-height:40px}
+.chip.on{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.pron-word{font-size:30px;font-weight:800;text-align:center;margin-top:14px;word-break:break-word}
+.pron-ipa{font-size:20px;text-align:center;color:var(--primary);font-family:"Segoe UI","Lucida Sans Unicode",system-ui,sans-serif}
+.syls{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center;margin:12px 0 4px}
+.syl{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:56px;padding:8px 10px;border-radius:12px;border:2px solid var(--border);background:var(--surface2);cursor:pointer;transition:transform .12s}
+.syl b{font-size:19px}
+.syl small{color:var(--muted);font-size:13px}
+.syl.stress{border-color:var(--primary);background:var(--primary-soft);padding:12px 14px}
+.syl.stress b{font-size:25px;color:var(--primary)}
+.syl.on{transform:scale(1.1);border-color:var(--warn)}
+.syl-dot{color:var(--muted)}
+.steps{display:grid;gap:8px;margin-top:10px}
+.step{display:flex;gap:12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px}
+.step>span{flex:none;width:26px;height:26px;border-radius:50%;background:var(--primary);color:var(--primary-ink);font-weight:700;display:flex;align-items:center;justify-content:center}
+.step .row{margin-top:6px}
+.pron-tips{padding-left:18px;margin:4px 0}
+.pron-tips li{margin:4px 0}
+.face-ipa{font-size:16px;font-weight:500;color:var(--primary)}
+.face-ipa:empty{display:none}
 .back-link{display:inline-flex;align-items:center;gap:4px;font-weight:600;margin-bottom:4px}

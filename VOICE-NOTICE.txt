@@ -1,0 +1,2 @@
+voice.bin / voice.json: English vocabulary clips synthesized with Kokoro-82M v1.0 (voices af_heart, af_bella),
+model by hexgrad, Apache License 2.0 (https://huggingface.co/hexgrad/Kokoro-82M), run through kokoro-onnx (MIT).

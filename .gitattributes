@@ -1,0 +1,3 @@
+pron.txt text eol=lf
+voice.json text eol=lf
+voice.bin binary

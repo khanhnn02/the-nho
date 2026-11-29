@@ -1,11 +1,12 @@
-﻿const CACHE = 'thenho-v6';
-const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+﻿const CACHE = 'thenho-v10';
+const VOICE = 'thenho-voice-1'; // giọng đọc (nặng): giữ riêng, không tải lại mỗi lần cập nhật app
+const FILES = ['./', 'index.html', 'style.css', 'app.js', 'pron.txt', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   // cache: 'reload' để lấy bản mới nhất, không lấy từ bộ nhớ đệm HTTP
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== VOICE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
 // Bộ nhớ đệm trước (mở ngay, kể cả khi mất mạng), đồng thời cập nhật ngầm từ mạng cho lần mở sau.
 self.addEventListener('fetch', e => {
@@ -13,6 +14,10 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
+  if (/\/voice\.(bin|json)$/.test(url.pathname)) {
+    e.respondWith(caches.open(VOICE).then(async c => (await c.match(req, { ignoreSearch: true })) || fetch(req).then(r => { if (r.ok) e.waitUntil(c.put(req, r.clone())); return r; })));
+    return;
+  }
   const isPage = req.mode === 'navigate' || url.pathname.endsWith('/');
   const key = isPage ? 'index.html' : req;
   e.respondWith((async () => {
